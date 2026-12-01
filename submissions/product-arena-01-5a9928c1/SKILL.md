@@ -27,6 +27,9 @@ python3 "$S/scripts/source.py" find /input --limit 12
 
 ## 针对本题的复核
 
+长文开始翻译前先建立按原文顺序排列的段落清单。对分段纯文本运行 `python3 "$S/scripts/segments.py" original.txt > /app/work/segments.jsonl`，空行之间的跨行文本共用原文行范围。逐段产出含 id 和 translation 的 JSONL 后，以同一命令加 `--translation translated.jsonl` 核对缺段、重复、空译和次序。多篇分别运行。需要拆并段时保留原定位并说明映射，再用已有的数量和语义检查核对译文。最终仍按任务要求交付可读译文。
+
+
 先检查段落覆盖，再核对译法。两份对齐的纯文本（段间空行）可直接运行 `python3 "$S/scripts/paragraphs.py" original.txt translation.txt`。在标题、摘要、正文和图注分别抽查同一术语。若 10 mg 变为 10 g，即使两处数字相同，报告也会列出单位变化。段数不同时先用原段 ID 对齐拆并段，再局部核查；术语的语义例外和等价单位换算写入变更说明。
 
 ## 最小示例

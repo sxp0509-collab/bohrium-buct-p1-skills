@@ -27,6 +27,9 @@ python3 "$S/scripts/source.py" find /input --limit 12
 
 ## 针对本题的复核
 
+复杂表先渲染目标页确认表体矩形和列边界，再读取已有的 blocks.jsonl。例如 `python3 "$S/scripts/table_region.py" /app/work/blocks.jsonl --page 2 --rect 40 150 540 410 --cuts 230 380`（坐标仅为示例）。同一物理行按词坐标分配到单元，空列保留；跨边界词会附原坐标。按原图确认多行单元、跨列表头、单位和续页，尤其区分空白与原文的零。输出内保留页、行坐标与原块索引。对缺文字层的表改用局部 OCR 并标记未辨区域。
+
+
 在 blocks.jsonl 上运行 `python3 "$S/scripts/margins.py" /app/work/blocks.jsonl`，按页首/页尾位置和跨页重复查找页眉、页脚与页号，返回每个候选的原词、页和坐标。只在排版核实后分类，保留原块和回链。尤其注意表格续页的重复列头以及带编号的真实脚注。扫描页的空结果要保留页号，OCR 复核前标作未辨。
 
 ## 最小示例

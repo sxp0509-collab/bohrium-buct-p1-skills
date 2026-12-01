@@ -27,6 +27,9 @@ python3 "$S/scripts/source.py" find /input --limit 12
 
 ## 针对本题的复核
 
+材料有 JATS/XML 时运行 `python3 "$S/scripts/sections.py" paper.xml --limit 0 > /app/work/outline.jsonl` 建立全篇证据索引。沿真实章节路径依次做笔记，把定量结论与同节实验条件成对记录，保留理论推导、附录及负结果的原位置。按章节回查摘要未覆盖的关键限制；在证据记录中区分出版商原段 ID 与自建段落序号。
+
+
 多文档笔记可以直接从最终卡片选出关键证据进行批量回查。每行 JSON 填 file（相对 /input）、locator、quote，再运行 `python3 "$S/scripts/evidence.py" /input /app/work/evidence.jsonl`。相同的 p1 只在指定论文内查询。另从笔记反向抽一条“局限”或“条件”，核查读者能否只凭笔记找到准确原段；摘要只覆盖有证据的结论。
 
 ## 最小示例

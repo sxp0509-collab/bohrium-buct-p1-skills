@@ -10,4 +10,4 @@
 | 阅读14 · Nanopublication | [原子断言、来源元数据与 TriG 导出](submissions/product-arena-09-0e8befd4/SKILL.md) |
 | 阅读15 · 文献知识图谱构建 | [多文献关系检索与有向 GraphML 导出](submissions/product-arena-10-760d1a0b/SKILL.md) |
 
-比赛提交目录与 edition-1 标签对应。每题按平台给出的具体案例和输出契约执行。
+文献翻译、结构化笔记、文档解析和知识图谱的新提交对应 edition-2 标签；Nanopublication 本次重提使用 edition-1 标签。每题按平台给出的具体案例和输出契约执行。

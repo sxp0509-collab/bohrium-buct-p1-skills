@@ -27,6 +27,9 @@ python3 "$S/scripts/source.py" find /input --limit 12
 
 ## 针对本题的复核
 
+当查询需要跨实体连走两步时，运行 `python3 "$S/scripts/paths.py" edges.json METHOD DATASET`（替换为实际节点 ID）。输出直达或两跳路径，每跳保留其原始谓词、条件、source_id、paragraph_id 和短引。可加 `--source paper-A` 限定两跳都来自同一论文。两段分别有出处的路径不能直接推出新的因果或性能断言；展示每跳的出处，多篇拼接时标明边界。
+
+
 两篇论文出现相同缩写时，以各自原文的全称及限定归并。边的 file、locator、quote 可逐行导出到 evidence.jsonl，再用 `python3 "$S/scripts/evidence.py" /input /app/work/evidence.jsonl` 检查证据归属。若任务要求图文件，执行 `python3 "$S/scripts/graphml.py" edges.json > graph.graphml`。同一对端点可输出多条有向边，保留各自的来源、短引、条件和冲突。图中节点由边派生；案例要求的孤立实体要在实体清单中另外保留。
 
 ## 最小示例
