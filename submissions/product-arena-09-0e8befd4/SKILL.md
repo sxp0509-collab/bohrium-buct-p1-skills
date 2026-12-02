@@ -5,48 +5,24 @@ description: 把科研表述拆成带最小证据和来源元数据的原子断�
 
 # Nanopublication
 
-## 读取案例
+先读 `/input/case.json`、任务说明和实际原材料；保留原 case_id 及 output_contract 的字段和类型。按案例指定的文种、范围和产物优先交付可用部分。
 
-先读 `/input/case.json` 与实际任务说明 `task.md`，确认目标、材料、文种及 `output_contract`。读取环境清单列出的本地资源，区分原文、派生文件和任务说明。材料与领域标签不一致时，以原文为准。
+## 从原材料开始
+
+按任务要求选定可验证的原子断言，并明确所用文献版本。若需 TriG，可在导出同一步核对原段的引文。
 
 ```sh
 S=/skills/weekly-skill
 mkdir -p /app/work /app/output
-python3 "$S/scripts/source.py" find /input --limit 12
+python3 "$S/scripts/grounded_export.py" /input claims.jsonl /app/work/verified.trig > /app/work/export-review.json
 ```
 
-上述命令列出文本候选与真实位置。可加搜索词按需查找，例如 `find /input "accuracy" --limit 8`。JSON 位置使用 JSON Pointer，普通文本按行，XML 优先用原 ID。PDF 使用原页定位。依赖为 Python 3.9+ 标准库；正文中提到的其他程序按已安装条件选用。
+命令里的文件名和参数是示例，运行时替换为案例中的实际值。每行使用 file（相对输入根）、source、locator、quote、statement，可带 authors、year、doi、version。逐行查阅未导出原因；同一段的不同来源或过短引文需回原文。仅把确认后的文件写入正式输出。
 
-## 在最终文件上核对命名图
+## 交付和复核
 
-导出 TriG 后，如环境有 RDFLib，可运行 `python3 "$S/scripts/verify_trig.py" claims.trig`。报告逐个 Head 检查断言、溯源、发布信息的图是否独立且非空，断言是否有证据关系，以及发布信息是否属于该知识单元。通过后仍须检查原文是否支持完整限定条件。如需导出其他标准编码或使用不同溯源谓词，按任务约定额外验证。
+保留断言、最小充分证据、来源身份、出版和制作元数据，按要求交付 RDF 或 JSON。若仅部分可核实，保留草稿与逐条未决原因。
 
-## 执行
+示例复核：A.xml 与 B.xml 各有 p1 时，只有指定文件和段落的引文一致才导出。文字一致仍须人工判断该证据是否支持整个断言。
 
-1. 先确认材料清单、论文身份和版本，再抽取结论。把含“而且”的两项结果拆开，但否定、比较对象、干预、条件和效应方向要留在对应断言。区分作者实测、引用他人和读者推断。每条断言选择足以支持它的最短原文，必要时补附上下文；同一数值涉及两个分组时把对应表头或行一起定位。
-
-2. 从当前论文的元数据读取作者、年份、标识和版本。论文作者与本次记录的制作方分别保存。用 `python3 "$S/scripts/anchor.py" source.xml "原文短引"` 验证来源，匹配多处时再给 --locator。复查引文是否支持谓词与限定，并显式记录缺失元数据。
-
-3. 优先遵循案例序列化格式。如需 TriG，每行 JSON 填字符串 source、locator、quote、statement，运行 `python3 "$S/scripts/nanopub.py" claims.jsonl > claims.trig`。输出 Head、Assertion、Provenance、PublicationInfo 四图；如需结构化主谓宾、有类型值、作者或版本，按真实元数据扩充相应图。相同内容有稳定 URN；更换证据会得到新记录，记录版本关系。可用安装的 RDFLib Dataset.parse(format="trig") 核对每个 Head 引用的三个图有内容。JSON 交付则做序列化回读并检查断言到定位的链。
-
-## 针对本题的复核
-
-TriG 导出接受可选 authors（姓名数组）、year、doi、version，均写到对应论文的来源节点。给出源论文作者不等于知道知识单元制作者。支持逐文档批量查证：每行给 file（相对 /input）、locator、quote，运行 `python3 "$S/scripts/evidence.py" /input /app/work/evidence.jsonl`。核对单一断言、否定范围和证据角色，再导出。相同段号在不同论文中独立核验。
-
-## 最小示例
-
-示例输入行 {"source":"demo","locator":"p2","quote":"At 4 K, X fell.","statement":"在 4 K 下，X 下降。"}。执行导出命令会得到一组四个命名图，证据节点同时记录 p2 和短引，文献作者未知时保留缺失状态。
-
-## 交付与复查
-
-依照本案例字段名及类型写 `/app/output/result.json`，保留原 `case_id`、主结果、来源、运行状态、不确定项和所做改动。将任务指定格式的成品放入同一输出目录并验证可打开。需要可编辑 Office、幻灯片或图形时也生成实际 PDF/PNG 预览。已有部分成品可先保存；打不开的材料、原文未报告的事实和还未执行的验证分别记录原因与接手位置。
-
-```sh
-python3 "$S/scripts/source.py" verify /input/case.json /app/output/result.json
-```
-
-该命令显示原输出契约并核对标识及可识别的顶层键。对自然语言说明、嵌套类型、引用关系和实际文件逐项复核。正式案例的比较成绩由平台计算。
-
-## 方法来源
-
-RDFLib 支持命名图和 TriG，可独立解析结构。这里按断言、来源和发布信息分图，保留精确引文与定位。 [RDFLib/rdflib](https://github.com/RDFLib/rdflib)
+将实际产物与 result.json 写入 /app/output，核对每个证据定位、变更记录和缺失原因。最后运行 `python3 "$S/scripts/source.py" verify /input/case.json /app/output/result.json`，并打开所需产物检查。其他输入、依赖、已有入口和方法来源见[四图结构、元数据归属与回读检查](references/workflow.md)。

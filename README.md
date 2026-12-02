@@ -10,4 +10,4 @@
 | 阅读14 · Nanopublication | [原子断言、来源元数据与 TriG 导出](submissions/product-arena-09-0e8befd4/SKILL.md) |
 | 阅读15 · 文献知识图谱构建 | [多文献关系检索与有向 GraphML 导出](submissions/product-arena-10-760d1a0b/SKILL.md) |
 
-本轮五道阅读题的提交目录均对应 edition-3 标签。每题按平台给出的具体案例和输出契约执行。
+本轮五道阅读题的提交目录均对应 edition-4 标签。每题按平台给出的具体案例和输出契约执行。
