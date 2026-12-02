@@ -17,6 +17,10 @@ python3 "$S/scripts/source.py" find /input --limit 12
 
 上述命令列出文本候选与真实位置。可加搜索词按需查找，例如 `find /input "accuracy" --limit 8`。JSON 位置使用 JSON Pointer，普通文本按行，XML 优先用原 ID。PDF 使用原页定位。依赖为 Python 3.9+ 标准库；正文中提到的其他程序按已安装条件选用。
 
+## 对照不同论文对同一关系的证据
+
+完成有依据的实体对齐后，运行 `python3 "$S/scripts/compare_edges.py" edges.json`，按有向实体对列出来自不同论文的原始边、谓词、证据和条件。逐组判断是可比较结果、实验条件不同还是原文有冲突；保留各自 source_id、段号和短引。相反方向保留为另一组，关系名不同也不能自动当作矛盾。把最能说明跨篇对齐价值的一组用于实际查询。
+
 ## 执行
 
 1. 从 corpus manifest 逐篇读 source ID、DOI、作者、许可与版本，同篇 JSON、XML 和 Markdown 视为不同表示。定位使用原 source_id 与 paragraph_id；JATS 段号不可转换成 PDF 页码。原文有上下标或公式时查出版商 XML。保留每个节点的规范名、类别、原称、证据、稳定 ID；跨篇合并需要相同标识或作者明确给出的同义依据，歧义缩写保留分立节点。

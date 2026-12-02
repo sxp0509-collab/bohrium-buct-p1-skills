@@ -17,6 +17,10 @@ python3 "$S/scripts/source.py" find /input --limit 12
 
 上述命令列出文本候选与真实位置。可加搜索词按需查找，例如 `find /input "accuracy" --limit 8`。JSON 位置使用 JSON Pointer，普通文本按行，XML 优先用原 ID。PDF 使用原页定位。依赖为 Python 3.9+ 标准库；正文中提到的其他程序按已安装条件选用。
 
+## 从 PDF 直接生成可回看的版面记录
+
+可在新工作目录执行 `python3 "$S/scripts/read_pdf.py" paper.pdf --preview /app/work/pages --page 1 > /app/work/blocks.jsonl`。它用 Poppler 解析真实 PDF，并渲染指定页和字层稀疏、空白或含替换字符的页。打开 PNG 判定扫描、真实空页、失真字符或图片表格；页内某块是图像时即使整页字数正常也需指定该页。只对需要的区域使用可用 OCR，核对后写入页号、坐标和识别方式。其 JSONL 可直接用于表格区域还原。
+
 ## 执行
 
 1. 从真正的 PDF 开始，先看页数、旋转、加密、目录及代表页。按页识别有字层、扫描或混合区。对有字层页面运行 `pdftotext -bbox-layout paper.pdf /app/work/layout.xhtml`，再用 `python3 "$S/scripts/blocks.py" /app/work/layout.xhtml > /app/work/blocks.jsonl` 输出物理页号、尺寸、原块号、行及词坐标。若无 Poppler，可用已装 PyMuPDF 的 get_text("dict") 读取行、span 和 bbox。页码字段区分 PDF 物理页与印刷页。

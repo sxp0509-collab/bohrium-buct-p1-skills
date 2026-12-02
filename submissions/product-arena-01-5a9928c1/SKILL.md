@@ -17,6 +17,10 @@ python3 "$S/scripts/source.py" find /input --limit 12
 
 上述命令列出文本候选与真实位置。可加搜索词按需查找，例如 `find /input "accuracy" --limit 8`。JSON 位置使用 JSON Pointer，普通文本按行，XML 优先用原 ID。PDF 使用原页定位。依赖为 Python 3.9+ 标准库；正文中提到的其他程序按已安装条件选用。
 
+## 术语表回查
+
+复核最后一遍时，从已对齐段落直接导出含 id、source、translation 的 JSONL。把经原文确认的术语保存为 JSON 词典，例如 `{"yield":["产率","收率"]}`，再运行 `python3 "$S/scripts/glossary.py" aligned.jsonl terms.json`。仅显示原段出现术语、译段却缺少全部认可译法的段落。结合图注和上下文确认词义，用词典记录合理变体，避免同形异义词被全局替换。
+
 ## 执行
 
 1. 先从任务取得目标语言、术语表、翻译范围和输出格式。建立以“文献＋章节＋原段 ID”为键的清单，原有 ID 优先。续页段保留两个定位；标题、列表、图注和脚注按请求分别纳入。无法可靠分栏时看原页。两个文件可能是同篇不同表示，先核对 DOI 和段落。
